@@ -282,6 +282,7 @@ function renderMilestoneNav(memories) {
     pill.onclick = () => {
       document.querySelectorAll(".milestone-pill").forEach(p => p.classList.remove("active"));
       pill.classList.add("active");
+      pill.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
 
       const targetCard = document.getElementById(cardId);
       if (targetCard) {

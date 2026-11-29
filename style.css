@@ -708,6 +708,10 @@ body {
   border: 1px solid rgba(136, 199, 236, 0.3);
 }
 
+.slider-hint .hint-text-mobile {
+  display: none;
+}
+
 .slider-hint .hint-arrow {
   color: var(--pink-400);
   font-size: 0.95rem;
@@ -799,15 +803,7 @@ body {
 
 /* Horizontal connecting milestone line */
 .timeline-line {
-  position: absolute;
-  top: 1.55rem;
-  left: 20px;
-  right: 20px;
-  height: 3px;
-  width: calc(100% - 40px);
-  background: linear-gradient(90deg, var(--sky-300) 0%, var(--pink-300) 50%, var(--sky-400) 100%);
-  border-radius: 99px;
-  z-index: 1;
+  display: none;
 }
 
 .timeline-events {
@@ -818,6 +814,18 @@ body {
   position: relative;
   width: max-content;
   padding: 0 1rem;
+}
+
+.timeline-events::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  right: 1rem;
+  height: 3px;
+  background: linear-gradient(90deg, var(--sky-300) 0%, var(--pink-300) 50%, var(--sky-400) 100%);
+  border-radius: 99px;
+  z-index: 1;
 }
 
 .timeline-card {
@@ -1219,53 +1227,366 @@ body {
 /* --------------------------------------------------------------------------
    Responsive Breakpoints
    -------------------------------------------------------------------------- */
+@media (hover: none) {
+  .timeline-card-inner:hover {
+    transform: none;
+    box-shadow: var(--shadow-card);
+  }
+
+  .timeline-card-inner:hover .timeline-card-media img {
+    transform: none;
+  }
+
+  .btn-primary:hover,
+  .milestone-pill:hover {
+    transform: none;
+  }
+}
+
 @media (max-width: 768px) {
+  .cloud-1 { width: 280px; height: 200px; }
+  .cloud-2 { width: 320px; height: 220px; }
+  .cloud-3 { width: 300px; height: 200px; }
+
   .navbar {
-    padding: 0.75rem 4%;
+    padding: max(0.7rem, env(safe-area-inset-top)) 4% 0.7rem;
+    gap: 0.5rem;
+  }
+
+  .brand {
+    gap: 0.4rem;
+    min-width: 0;
+  }
+
+  .brand-mascot {
+    font-size: 1.25rem;
+  }
+
+  .brand-title {
+    font-size: 1.15rem;
+    white-space: nowrap;
+  }
+
+  .nav-links {
+    gap: 0.5rem;
+    flex-shrink: 0;
   }
 
   .nav-links .nav-item {
     display: none;
   }
 
+  .btn-primary {
+    padding: 0.48rem 0.95rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
   .hero-stage {
-    min-height: 88vh;
-    padding: 4rem 1rem 3rem;
+    min-height: calc(100svh - 56px);
+    padding: 2.5rem 1rem 2.5rem;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.74rem;
+    letter-spacing: 1px;
+    padding: 0.3rem 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero-title {
+    font-size: clamp(1.85rem, 7.5vw, 2.5rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+  }
+
+  .days-counter-card {
+    padding: 1.15rem 1rem;
+    margin-bottom: 1.6rem;
+    width: 100%;
+    max-width: 400px;
+    border-radius: var(--radius-md);
+  }
+
+  .counter-label {
+    font-size: 0.7rem;
+    letter-spacing: 1.2px;
+  }
+
+  .counter-grid {
+    gap: 0.35rem;
+  }
+
+  .counter-value {
+    font-size: clamp(1.6rem, 7vw, 2.2rem);
+  }
+
+  .counter-unit {
+    font-size: 0.65rem;
+  }
+
+  .counter-sep {
+    font-size: 1.2rem;
+  }
+
+  .counter-footer {
+    font-size: 0.75rem;
+    margin-top: 0.75rem;
+    padding-top: 0.6rem;
+  }
+
+  .hero-slide-info {
+    max-width: 92vw;
+    padding: 0.5rem 1.1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .slide-date-tag {
+    font-size: 0.7rem;
+  }
+
+  .slide-caption {
+    font-size: 1rem;
+  }
+
+  .scroll-cue {
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+  }
+
+  /* Chapter & Milestone Nav on Mobile */
+  .chapter-container {
+    margin: 2.8rem auto;
+    padding: 0 1rem;
+  }
+
+  .chapter-header {
+    margin-bottom: 1.8rem;
+  }
+
+  .chapter-badge {
+    font-size: 0.68rem;
+    letter-spacing: 1.4px;
+    padding: 0.28rem 0.85rem;
+  }
+
+  .chapter-title {
+    font-size: clamp(1.55rem, 6vw, 2.1rem);
+  }
+
+  .chapter-desc {
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .milestone-nav-wrapper {
+    margin: 1.5rem 0 1.8rem;
+  }
+
+  .milestone-nav-label {
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    margin-bottom: 0.65rem;
+  }
+
+  .milestone-nav {
+    margin: 0 -1rem;
+    padding: 0.4rem 1rem 0.85rem;
+    gap: 0.5rem;
+    scroll-snap-type: x proximity;
+  }
+
+  .milestone-pill {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.8rem;
+    scroll-snap-align: start;
   }
 
   /* Mobile Horizontal Sliding Timeline */
+  .timeline-slider-stage {
+    margin: 1.2rem 0 2rem;
+  }
+
+  .slider-hint {
+    font-size: 0.76rem;
+    padding: 0.35rem 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .slider-hint .hint-icon,
+  .slider-hint .hint-text-desktop {
+    display: none;
+  }
+
+  .slider-hint .hint-text-mobile {
+    display: inline;
+  }
+
   .timeline-wrapper {
-    padding: 2.4rem 0.5rem 1.4rem;
+    padding: 2.2rem 0 1.4rem;
+    margin: 0 -0.25rem;
+    border-radius: var(--radius-md);
+    scroll-snap-type: x mandatory;
+  }
+
+  .timeline-events {
+    gap: 1rem;
+    padding: 0 1rem;
+  }
+
+  .timeline-events::before {
+    left: 1rem;
+    right: 1rem;
   }
 
   .timeline-card {
-    width: 285px !important;
-    min-width: 285px !important;
-    max-width: 285px !important;
-    padding: 1.8rem 0 0 !important;
+    width: min(82vw, 310px) !important;
+    min-width: min(82vw, 310px) !important;
+    max-width: min(82vw, 310px) !important;
+    padding: 1.6rem 0 0 !important;
     left: auto !important;
     text-align: left !important;
+    scroll-snap-align: center;
   }
 
   .timeline-card::after {
     left: 50% !important;
     right: auto !important;
     transform: translateX(-50%) !important;
+    width: 26px;
+    height: 26px;
+    top: -12px;
+    font-size: 0.72rem;
   }
 
   .timeline-card-inner {
     max-width: 100%;
+    border-radius: var(--radius-md);
+  }
+
+  .timeline-card-media {
+    height: 185px;
+  }
+
+  .timeline-card-body {
+    padding: 1rem 1.1rem 1.2rem;
+  }
+
+  .timeline-card-title {
+    font-size: 1.15rem;
+  }
+
+  .timeline-card-story {
+    font-size: 0.84rem;
+    line-height: 1.55;
   }
 
   .slider-arrow {
     display: none;
   }
 
-  .days-counter-card {
-    padding: 1.2rem 1.4rem;
+  .timeline-progress-bar {
+    max-width: 240px;
+    margin-top: 1rem;
+  }
+
+  /* Closing Stage on Mobile */
+  .closing-stage {
+    padding: 3.2rem 1.2rem max(2.5rem, env(safe-area-inset-bottom));
+    margin-top: 3rem;
+  }
+
+  .closing-cloud {
+    font-size: 1.8rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .closing-title {
+    font-size: clamp(1.6rem, 6.5vw, 2.1rem);
+  }
+
+  .closing-text {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    margin-bottom: 1.8rem;
+  }
+
+  .closing-signature {
+    font-size: 1.45rem;
+    margin-bottom: 2rem;
+  }
+
+  /* Modal on Mobile */
+  .modal {
+    width: 94vw;
+    max-width: 94vw;
+  }
+
+  .modal-box {
+    padding: 1.25rem 1.15rem;
+    max-height: 88dvh;
+    border-radius: var(--radius-md);
+  }
+
+  .modal-header {
+    margin-bottom: 1rem;
+    padding-bottom: 0.65rem;
+  }
+
+  .modal-header h3 {
+    font-size: 1.22rem;
+  }
+
+  .btn-close {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  /* 16px prevents iOS Safari auto-zoom on input focus */
+  .form-group input,
+  .form-group textarea {
+    font-size: 16px;
+    padding: 0.6rem 0.8rem;
+  }
+
+  .file-drop-area {
+    padding: 1rem 0.75rem;
+  }
+
+  .modal-actions {
+    gap: 0.6rem;
+  }
+
+  .modal-actions .btn-secondary,
+  .modal-actions .btn-primary {
+    flex: 1;
+    justify-content: center;
+    text-align: center;
+    padding: 0.65rem 0.8rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-title {
+    font-size: 1.05rem;
+  }
+
+  .btn-primary {
+    padding: 0.42rem 0.8rem;
+    font-size: 0.78rem;
   }
 
   .counter-grid {
-    gap: 0.4rem;
+    gap: 0.2rem;
+  }
+
+  .counter-sep {
+    font-size: 1rem;
   }
 }
