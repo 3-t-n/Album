@@ -1,0 +1,1271 @@
+/* ==========================================================================
+   Album of 3TN and ChinMeow — Cinnamoroll Pastel & Editorial Luxury Theme
+   ========================================================================== */
+
+:root {
+  /* Cinnamoroll Sky & Cloud Palette */
+  --sky-100: #f2f7fc;
+  --sky-200: #e3eff9;
+  --sky-300: #c2e2f8;
+  --sky-400: #88c7ec;
+  --sky-500: #58a4d8;
+  --sky-600: #3b87be;
+  
+  /* Cinnamoroll Ribbon Pink & Blush */
+  --pink-100: #fff0f5;
+  --pink-200: #fddde7;
+  --pink-300: #f9b8cb;
+  --pink-400: #f08ea7;
+  --pink-500: #e26989;
+
+  /* Cinnamoroll Star Accent */
+  --star-gold: #f6c85f;
+  --star-gold-soft: #fff4d1;
+
+  /* Neutrals & Text */
+  --cloud-white: #ffffff;
+  --cloud-card: rgba(255, 255, 255, 0.88);
+  --cloud-card-strong: rgba(255, 255, 255, 0.96);
+  --text-main: #24354a;
+  --text-muted: #5e728b;
+  --text-soft: #8ca2bc;
+  --line-color: rgba(136, 199, 236, 0.35);
+
+  /* Elevation Shadows */
+  --shadow-cloud: 0 16px 40px rgba(136, 199, 236, 0.22);
+  --shadow-card: 0 10px 30px rgba(59, 135, 190, 0.08);
+  --shadow-desk: 0 14px 34px rgba(40, 80, 120, 0.12);
+  --shadow-hover: 0 22px 50px rgba(136, 199, 236, 0.32);
+
+  /* Geometry & Timing */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Typography */
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-hand: "Pacifico", cursive;
+}
+
+/* Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background: linear-gradient(180deg, #eaf4fc 0%, #f4f9fd 30%, #fef8fa 70%, #f0f7fc 100%);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* --------------------------------------------------------------------------
+   Floating Clouds & Sparkles Background Ambience
+   -------------------------------------------------------------------------- */
+.sky-background {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.cloud {
+  position: absolute;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 70%);
+  border-radius: 50%;
+  filter: blur(40px);
+}
+
+.cloud-1 {
+  top: 5%;
+  left: -5%;
+  width: 500px;
+  height: 350px;
+  opacity: 0.6;
+  animation: floatCloud 28s ease-in-out infinite alternate;
+}
+
+.cloud-2 {
+  top: 45%;
+  right: -8%;
+  width: 600px;
+  height: 400px;
+  opacity: 0.5;
+  animation: floatCloud 34s ease-in-out infinite alternate-reverse;
+}
+
+.cloud-3 {
+  bottom: 10%;
+  left: 10%;
+  width: 550px;
+  height: 350px;
+  opacity: 0.55;
+  animation: floatCloud 30s ease-in-out infinite alternate;
+}
+
+@keyframes floatCloud {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(30px, 20px) scale(1.08); }
+}
+
+.floating-star {
+  position: absolute;
+  color: var(--star-gold);
+  font-size: 1.2rem;
+  opacity: 0.45;
+  animation: twinkle 6s ease-in-out infinite alternate;
+}
+
+.star-1 { top: 15%; right: 18%; animation-delay: 0s; font-size: 1.4rem; }
+.star-2 { top: 38%; left: 8%; animation-delay: 1.5s; font-size: 1rem; }
+.star-3 { top: 68%; right: 12%; animation-delay: 3s; font-size: 1.6rem; }
+.star-4 { top: 85%; left: 16%; animation-delay: 2s; font-size: 1.1rem; }
+
+@keyframes twinkle {
+  0%   { opacity: 0.2; transform: scale(0.9) rotate(0deg); }
+  50%  { opacity: 0.75; transform: scale(1.2) rotate(15deg); }
+  100% { opacity: 0.3; transform: scale(1) rotate(0deg); }
+}
+
+/* --------------------------------------------------------------------------
+   Sticky Frosted-Glass Navbar
+   -------------------------------------------------------------------------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 6%;
+  background: rgba(244, 249, 253, 0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line-color);
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--text-main);
+}
+
+.brand-mascot {
+  font-size: 1.5rem;
+  filter: drop-shadow(0 2px 6px rgba(136, 199, 236, 0.4));
+}
+
+.brand-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.brand-heart {
+  color: var(--pink-400);
+  font-size: 1.1rem;
+  display: inline-block;
+  animation: pulseHeart 2s infinite;
+}
+
+@keyframes pulseHeart {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.nav-item {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: color 0.25s ease;
+}
+
+.nav-item:hover {
+  color: var(--sky-600);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: linear-gradient(135deg, var(--sky-500) 0%, var(--sky-400) 100%);
+  color: #fff;
+  border: none;
+  padding: 0.55rem 1.3rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(88, 164, 216, 0.35);
+  transition: transform 0.25s var(--transition-smooth), box-shadow 0.25s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(88, 164, 216, 0.48);
+}
+
+.btn-secondary {
+  background: var(--sky-200);
+  color: var(--text-main);
+  border: none;
+  padding: 0.55rem 1.3rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--sky-300);
+}
+
+.star-icon {
+  color: var(--star-gold);
+  font-size: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   Hero Stage & Slideshow
+   -------------------------------------------------------------------------- */
+.hero-stage {
+  position: relative;
+  min-height: 94vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 5rem 1.5rem 4rem;
+  z-index: 1;
+}
+
+.hero-slideshow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  background: #dfeef8;
+}
+
+.slide-track {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.slide-item {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.5s var(--transition-smooth);
+}
+
+.slide-item.active {
+  opacity: 1;
+}
+
+.slide-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: kenBurnsSoft 16s ease-in-out infinite alternate;
+}
+
+@keyframes kenBurnsSoft {
+  0%   { transform: scale(1.02) translate(0, 0); }
+  100% { transform: scale(1.1) translate(-1.5%, -1%); }
+}
+
+.hero-sky-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(234, 244, 252, 0.85) 0%,
+    rgba(244, 249, 253, 0.72) 40%,
+    rgba(254, 248, 250, 0.92) 100%
+  );
+  backdrop-filter: blur(4px);
+}
+
+.hero-content {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  font-weight: 600;
+  color: var(--sky-600);
+  background: rgba(255, 255, 255, 0.8);
+  padding: 0.35rem 1.2rem;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 4px 14px rgba(136, 199, 236, 0.2);
+  margin-bottom: 1.5rem;
+}
+
+.star-sparkle {
+  color: var(--star-gold);
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 5.5vw, 4.4rem);
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 10px rgba(136, 199, 236, 0.25);
+}
+
+.hero-subtitle {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--text-muted);
+  max-width: 650px;
+  margin-bottom: 2.2rem;
+}
+
+/* Days Together Counter Card */
+.days-counter-card {
+  background: var(--cloud-card-strong);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow-cloud);
+  backdrop-filter: blur(12px);
+  padding: 1.5rem 2.2rem;
+  border-radius: var(--radius-lg);
+  margin-bottom: 2.5rem;
+  width: min(92vw, 540px);
+}
+
+.counter-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.8rem;
+}
+
+.counter-label {
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: var(--sky-600);
+}
+
+.counter-heart {
+  color: var(--pink-400);
+  font-size: 0.95rem;
+}
+
+.counter-grid {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.7rem;
+}
+
+.counter-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.counter-value {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: var(--sky-600);
+  line-height: 1;
+}
+
+.counter-unit {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-top: 0.2rem;
+}
+
+.counter-sep {
+  font-size: 1.6rem;
+  color: var(--pink-300);
+  font-weight: 300;
+}
+
+.counter-footer {
+  margin-top: 0.9rem;
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--line-color);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.anniversary-tag strong {
+  color: var(--pink-500);
+}
+
+/* Slide Caption Live Info */
+.hero-slide-info {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.slide-date-tag {
+  font-size: 0.75rem;
+  color: var(--sky-500);
+  font-weight: 600;
+  display: block;
+}
+
+.slide-caption {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.scroll-cue {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--sky-600);
+  text-decoration: none;
+  opacity: 0.85;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.scroll-cue:hover {
+  opacity: 1;
+  transform: translateY(3px);
+}
+
+.cue-arrow {
+  font-size: 1.1rem;
+  animation: bounceDown 1.8s infinite;
+}
+
+@keyframes bounceDown {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+/* --------------------------------------------------------------------------
+   Chapter Shared Structure (Inspired by Yến Hội Ma Nữ 01/ 02/ 03/)
+   -------------------------------------------------------------------------- */
+.chapter-container {
+  max-width: 1140px;
+  margin: 5rem auto;
+  padding: 0 1.8rem;
+  position: relative;
+  z-index: 1;
+}
+
+.chapter-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.chapter-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 2.5px;
+  font-weight: 700;
+  color: var(--sky-600);
+  background: var(--sky-200);
+  padding: 0.3rem 1.1rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 0.8rem;
+}
+
+.chapter-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.8vw, 2.9rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-main);
+  margin-bottom: 0.8rem;
+}
+
+.chapter-title em {
+  font-style: italic;
+  color: var(--sky-500);
+}
+
+.chapter-desc {
+  max-width: 580px;
+  margin: 0 auto;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* --------------------------------------------------------------------------
+   Milestone Navigation Ribbon (11 Milestones)
+   -------------------------------------------------------------------------- */
+.milestone-nav-wrapper {
+  margin: 2.2rem 0 3rem;
+  position: relative;
+}
+
+.milestone-nav-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--sky-600);
+  letter-spacing: 1.5px;
+  margin-bottom: 0.9rem;
+  text-transform: uppercase;
+}
+
+.milestone-nav {
+  display: flex;
+  gap: 0.65rem;
+  overflow-x: auto;
+  padding: 0.5rem 0.5rem 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sky-400) transparent;
+  justify-content: flex-start;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+.milestone-nav::-webkit-scrollbar {
+  height: 6px;
+}
+
+.milestone-nav::-webkit-scrollbar-track {
+  background: rgba(136, 199, 236, 0.15);
+  border-radius: 99px;
+}
+
+.milestone-nav::-webkit-scrollbar-thumb {
+  background: var(--sky-400);
+  border-radius: 99px;
+}
+
+.milestone-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1.1rem;
+  background: var(--cloud-card-strong);
+  border: 1px solid rgba(136, 199, 236, 0.45);
+  border-radius: var(--radius-pill);
+  font-size: 0.83rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.25s var(--transition-smooth);
+  box-shadow: 0 3px 10px rgba(136, 199, 236, 0.12);
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.milestone-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--sky-500);
+  box-shadow: 0 6px 16px rgba(88, 164, 216, 0.25);
+  color: var(--sky-600);
+}
+
+.milestone-pill.active {
+  background: linear-gradient(135deg, var(--sky-500) 0%, var(--sky-400) 100%);
+  color: #ffffff;
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(88, 164, 216, 0.4);
+}
+
+.milestone-pill .pill-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: var(--sky-100);
+  color: var(--sky-600);
+  border-radius: 50%;
+  font-size: 0.72rem;
+  font-weight: 700;
+  transition: all 0.25s ease;
+}
+
+.milestone-pill:hover .pill-num {
+  background: var(--sky-200);
+}
+
+.milestone-pill.active .pill-num {
+  background: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+.milestone-pill .pill-icon {
+  font-size: 0.95rem;
+}
+
+.timeline-milestone-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--sky-600);
+  background: var(--sky-100);
+  border: 1px solid var(--sky-300);
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 0.45rem;
+}
+
+.timeline-card.highlight .timeline-card-inner {
+  border-color: var(--sky-400);
+  box-shadow: 0 0 0 3px var(--sky-300), var(--shadow-hover);
+  animation: pulseCard 1.2s ease-in-out;
+}
+
+@keyframes pulseCard {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+/* --------------------------------------------------------------------------
+   CHAPTER 01: Horizontal Sliding Window Timeline
+   -------------------------------------------------------------------------- */
+.timeline-slider-stage {
+  position: relative;
+  margin: 2rem 0 3.5rem;
+}
+
+.slider-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--sky-600);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  padding: 0.4rem 1.3rem;
+  border-radius: var(--radius-pill);
+  width: fit-content;
+  margin: 0 auto 1.5rem;
+  box-shadow: 0 2px 10px rgba(136, 199, 236, 0.15);
+  border: 1px solid rgba(136, 199, 236, 0.3);
+}
+
+.slider-hint .hint-arrow {
+  color: var(--pink-400);
+  font-size: 0.95rem;
+  animation: slideArrow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes slideArrow {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(5px); }
+}
+
+.slider-arrow {
+  position: absolute;
+  top: 52%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--cloud-card-strong);
+  border: 1.5px solid var(--sky-300);
+  color: var(--sky-600);
+  font-size: 1.9rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 6px 18px rgba(136, 199, 236, 0.28);
+  transition: all 0.25s var(--transition-smooth);
+}
+
+.slider-arrow:hover {
+  background: linear-gradient(135deg, var(--sky-500) 0%, var(--sky-400) 100%);
+  color: #ffffff;
+  border-color: transparent;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 8px 24px rgba(88, 164, 216, 0.45);
+}
+
+.slider-arrow-prev {
+  left: -20px;
+}
+
+.slider-arrow-next {
+  right: -20px;
+}
+
+.timeline-wrapper {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2.8rem 1rem 1.8rem;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid var(--line-color);
+  box-shadow: inset 0 2px 12px rgba(136, 199, 236, 0.08);
+  cursor: grab;
+  user-select: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sky-400) rgba(136, 199, 236, 0.15);
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.timeline-wrapper.active-drag {
+  cursor: grabbing;
+  scroll-behavior: auto;
+}
+
+.timeline-wrapper::-webkit-scrollbar {
+  height: 8px;
+}
+
+.timeline-wrapper::-webkit-scrollbar-track {
+  background: rgba(136, 199, 236, 0.15);
+  border-radius: 99px;
+  margin: 0 20px;
+}
+
+.timeline-wrapper::-webkit-scrollbar-thumb {
+  background: var(--sky-400);
+  border-radius: 99px;
+}
+
+.timeline-wrapper::-webkit-scrollbar-thumb:hover {
+  background: var(--sky-500);
+}
+
+/* Horizontal connecting milestone line */
+.timeline-line {
+  position: absolute;
+  top: 1.55rem;
+  left: 20px;
+  right: 20px;
+  height: 3px;
+  width: calc(100% - 40px);
+  background: linear-gradient(90deg, var(--sky-300) 0%, var(--pink-300) 50%, var(--sky-400) 100%);
+  border-radius: 99px;
+  z-index: 1;
+}
+
+.timeline-events {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 1.8rem;
+  position: relative;
+  width: max-content;
+  padding: 0 1rem;
+}
+
+.timeline-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 330px;
+  min-width: 330px;
+  max-width: 330px;
+  flex-shrink: 0;
+  padding: 1.8rem 0 0;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s var(--transition-smooth), transform 0.6s var(--transition-smooth);
+}
+
+.timeline-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Milestone star connector node on top */
+.timeline-card::after {
+  content: "✦";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: #ffffff;
+  color: var(--star-gold);
+  border: 2px solid var(--sky-400);
+  border-radius: 50%;
+  box-shadow: 0 0 14px rgba(136, 199, 236, 0.55);
+  font-size: 0.8rem;
+  z-index: 2;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.timeline-card:hover::after,
+.timeline-card.highlight::after {
+  transform: translateX(-50%) scale(1.2);
+  background: var(--star-gold-soft);
+}
+
+.timeline-card-inner {
+  background: var(--cloud-card-strong);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform 0.35s var(--transition-smooth), box-shadow 0.35s ease;
+}
+
+.timeline-card-inner:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.timeline-card-media {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.timeline-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--transition-smooth);
+}
+
+.timeline-card-inner:hover .timeline-card-media img {
+  transform: scale(1.06);
+}
+
+.timeline-event-tag {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.25rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--sky-600);
+  z-index: 2;
+}
+
+.timeline-card-body {
+  padding: 1.2rem 1.35rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.timeline-date-chip {
+  display: inline-block;
+  font-size: 0.78rem;
+  color: var(--pink-500);
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.timeline-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+.timeline-card-story {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* Horizontal Progress Bar */
+.timeline-progress-bar {
+  width: 100%;
+  max-width: 440px;
+  height: 6px;
+  background: rgba(136, 199, 236, 0.25);
+  border-radius: 99px;
+  margin: 1.3rem auto 0;
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.timeline-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--sky-400), var(--pink-400));
+  border-radius: 99px;
+  transition: width 0.15s ease-out;
+}
+
+/* --------------------------------------------------------------------------
+   Closing Stage & Love Note
+   -------------------------------------------------------------------------- */
+.closing-stage {
+  text-align: center;
+  padding: 5rem 1.5rem 3rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(234, 244, 252, 0.8) 40%, rgba(254, 248, 250, 0.95) 100%);
+  border-top: 1px solid var(--line-color);
+  margin-top: 6rem;
+  position: relative;
+  z-index: 1;
+}
+
+.closing-cloud {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  color: var(--sky-400);
+}
+
+.closing-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 2.5px;
+  font-weight: 700;
+  color: var(--pink-500);
+  margin-bottom: 0.5rem;
+}
+
+.closing-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 1rem;
+}
+
+.closing-title em {
+  font-style: italic;
+  color: var(--sky-500);
+}
+
+.closing-text {
+  max-width: 580px;
+  margin: 0 auto 2.5rem;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+.closing-signature {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--sky-600);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 3rem;
+}
+
+.closing-stars {
+  font-size: 0.85rem;
+  color: var(--star-gold);
+  letter-spacing: 4px;
+}
+
+.closing-sub {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  border-top: 1px dashed var(--line-color);
+  padding-top: 1.5rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   Upload Modal (Cinnamoroll Glass Dialog)
+   -------------------------------------------------------------------------- */
+.modal {
+  margin: auto;
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: 0;
+  width: min(92vw, 490px);
+  background: transparent;
+  box-shadow: var(--shadow-hover);
+}
+
+.modal::backdrop {
+  background: rgba(36, 53, 74, 0.45);
+  backdrop-filter: blur(8px);
+}
+
+.modal-box {
+  background: var(--cloud-card-strong);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: var(--radius-lg);
+  padding: 1.8rem 2rem;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.3rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--line-color);
+}
+
+.modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.modal-icon {
+  font-size: 1.4rem;
+}
+
+.modal-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.btn-close {
+  background: var(--sky-200);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.btn-close:hover {
+  background: var(--pink-200);
+  color: var(--pink-500);
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 0.65rem 0.9rem;
+  border: 1px solid rgba(136, 199, 236, 0.5);
+  background: #ffffff;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--text-main);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--sky-500);
+  box-shadow: 0 0 0 3px rgba(88, 164, 216, 0.2);
+}
+
+/* File Drop Area */
+.file-drop-area {
+  position: relative;
+  border: 2px dashed var(--sky-300);
+  border-radius: var(--radius-md);
+  padding: 1.4rem 1rem;
+  text-align: center;
+  background: var(--sky-100);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.file-drop-area:hover {
+  border-color: var(--sky-500);
+  background: var(--sky-200);
+}
+
+.file-drop-area input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.file-drop-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.upload-icon {
+  font-size: 1.6rem;
+}
+
+.exif-badge {
+  font-size: 0.78rem;
+  color: var(--sky-600);
+  font-style: italic;
+  margin-top: 0.3rem;
+}
+
+.preview-container {
+  max-height: 180px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--line-color);
+}
+
+.preview-container img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line-color);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0.75rem 4%;
+  }
+
+  .nav-links .nav-item {
+    display: none;
+  }
+
+  .hero-stage {
+    min-height: 88vh;
+    padding: 4rem 1rem 3rem;
+  }
+
+  /* Mobile Horizontal Sliding Timeline */
+  .timeline-wrapper {
+    padding: 2.4rem 0.5rem 1.4rem;
+  }
+
+  .timeline-card {
+    width: 285px !important;
+    min-width: 285px !important;
+    max-width: 285px !important;
+    padding: 1.8rem 0 0 !important;
+    left: auto !important;
+    text-align: left !important;
+  }
+
+  .timeline-card::after {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+  }
+
+  .timeline-card-inner {
+    max-width: 100%;
+  }
+
+  .slider-arrow {
+    display: none;
+  }
+
+  .days-counter-card {
+    padding: 1.2rem 1.4rem;
+  }
+
+  .counter-grid {
+    gap: 0.4rem;
+  }
+}

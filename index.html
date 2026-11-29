@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title> Our Album </title>Kỷ Niệm 1 Năm</title>
+  <meta name="description" content="" />
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Be Vietnam Pro (Clean Body Text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Pacifico&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Thư viện đọc thông số EXIF & ngày giờ gốc từ ảnh -->
+  <script src="https://cdn.jsdelivr.net/npm/exifr/dist/lite.umd.js"></script>
+</head>
+<body>
+  <!-- Floating Sparkles & Clouds (Background Ambience) -->
+  <div class="sky-background" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="floating-star star-1">✦</div>
+    <div class="floating-star star-2">✦</div>
+    <div class="floating-star star-3">✦</div>
+    <div class="floating-star star-4">✦</div>
+  </div>
+
+  <!-- Thanh điều hướng Cinnamoroll Glassmorphism -->
+  <header class="navbar">
+    <a href="#hero" class="brand">
+      <span class="brand-mascot" aria-hidden="true">☁️</span>
+      <span class="brand-title">3TN <span class="brand-heart">♥</span> ChinMeow</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#timeline-section" class="nav-item">Dòng Thời Gian</a>
+      <a href="#milestones-nav" class="nav-item">11 Cột Mốc</a>
+      <button id="btn-open-modal" class="btn-primary" type="button">
+        <span class="star-icon">✦</span> Thêm kỷ niệm
+      </button>
+    </nav>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="hero-stage" id="hero">
+    <!-- Slideshow Nền với hiệu ứng Ken Burns -->
+    <div class="hero-slideshow" id="hero-slideshow">
+      <div id="slide-track" class="slide-track"></div>
+      <div class="hero-sky-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">
+        <span class="star-sparkle">✦</span>
+        <span>Album của Nhân & Nhật Anh</span>
+        <span class="star-sparkle">✦</span>
+      </p>
+
+      <h1 class="hero-title">Gửi Nguyễn Bùi Nhật Anh♥</h1>
+
+      <p class="hero-subtitle">
+        <em>"Album này là chỗ để kỉ niệm của 2 đứa mình. Từ nay và sau này."</em>
+      </p>
+
+      <!-- Live Days Together Counter -->
+      <div class="days-counter-card" id="days-counter">
+        <div class="counter-header">
+          <span class="counter-label">TỤI MÌNH ĐÃ YÊU NHAU ĐƯỢC</span>
+          <span class="counter-heart">♥</span>
+        </div>
+        <div class="counter-grid">
+          <div class="counter-item">
+            <span class="counter-value" id="cd-days">--</span>
+            <span class="counter-unit">Ngày</span>
+          </div>
+          <div class="counter-sep">·</div>
+          <div class="counter-item">
+            <span class="counter-value" id="cd-hours">--</span>
+            <span class="counter-unit">Giờ</span>
+          </div>
+          <div class="counter-sep">·</div>
+          <div class="counter-item">
+            <span class="counter-value" id="cd-minutes">--</span>
+            <span class="counter-unit">Phút</span>
+          </div>
+          <div class="counter-sep">·</div>
+          <div class="counter-item">
+            <span class="counter-value" id="cd-seconds">--</span>
+            <span class="counter-unit">Giây</span>
+          </div>
+        </div>
+        <div class="counter-footer">
+          <span class="anniversary-tag">Ngày tụi mình chính thức thành đôi: <strong id="anniversary-display">22/10/2025</strong></span>
+        </div>
+      </div>
+
+      <!-- Slide Caption Live Info -->
+      <div class="hero-slide-info">
+        <span id="slide-date" class="slide-date-tag">✦ Khoảnh khắc của hai đứa</span>
+        <h2 id="slide-caption" class="slide-caption">3TN & ChinMeow</h2>
+      </div>
+
+      <a href="#timeline-section" class="scroll-cue" aria-label="Cuộn xuống xem hành trình">
+        <span>XEM LẠI KỶ NIỆM CỦA TỤI MÌNH</span>
+        <span class="cue-arrow">↓</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 01: TIMELINE PROGRESSION ==================== -->
+  <section class="chapter-container" id="timeline-section">
+    <div class="chapter-header">
+      <span class="chapter-badge">KỶ NIỆM 1 NĂM · TỪNG NGÀY BÊN EM</span>
+      <h2 class="chapter-title">Nhìn lại hành trình của hai đứa mình...<br><em>Tụi mình đã có thật nhiều thứ với nhau ♥</em></h2>
+      <p class="chapter-desc">
+        Mới đó mà tụi mình đã yêu nhau hơn 1 năm rùi ha. Ở đây sẽ có mọi kỉ niệm mà anh lưu giữ của 2 đứa mình. Mong rằng em sẽ thích nó <3
+      </p>
+    </div>
+
+    <!-- 11 Milestones Fast Navigation -->
+    <div class="milestone-nav-wrapper" id="milestones-nav">
+      <div class="milestone-nav-label">
+        <span>✦</span> Những ngày đặc biệt của hai đứa mình <span>✦</span>
+      </div>
+      <div class="milestone-nav" id="milestone-nav">
+        <!-- Rendered dynamically via app.js -->
+      </div>
+    </div>
+
+    <!-- Horizontal Timeline Sliding Window Stage -->
+    <div class="timeline-slider-stage">
+      <div class="slider-hint">
+        <span class="hint-icon">🖱️</span>
+        <span>Lăn chuột giữa hoặc vuốt sang ngang để xem nhe</span>
+        <span class="hint-arrow">➔</span>
+      </div>
+
+      <!-- Left / Right Navigation Buttons -->
+      <button type="button" class="slider-arrow slider-arrow-prev" id="btn-slide-prev" aria-label="Cột mốc trước">‹</button>
+      <button type="button" class="slider-arrow slider-arrow-next" id="btn-slide-next" aria-label="Cột mốc tiếp theo">›</button>
+
+      <!-- Scrollable Track (Sliding Window) -->
+      <div class="timeline-wrapper" id="timeline-wrapper">
+        <div class="timeline-line" aria-hidden="true"></div>
+        <div class="timeline-events" id="timeline-events">
+          <!-- Rendered dynamically via app.js -->
+        </div>
+      </div>
+
+      <!-- Horizontal Progress Bar -->
+      <div class="timeline-progress-bar">
+        <div class="timeline-progress-fill" id="timeline-progress"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CLOSING ==================== -->
+  <footer class="closing-stage">
+    <div class="closing-cloud" aria-hidden="true">☁️ ✦ ☁️</div>
+    <span class="closing-eyebrow">LỜI NHẮN ANH GỬI TỚI EM</span>
+    <h2 class="closing-title">Cảm ơn em vì đã đến bên <em>cuộc đời anh ♥</em></h2>
+    <p class="closing-text">
+      Cảm ơn em vì đã luôn dịu dàng, kiên nhẫn và trao cho anh tình yêu của em.<br>
+      Trang web nhỏ này anh tự tay làm để tặng em nhân dịp kỷ niệm 1 năm của hai đứa.<br>
+      <strong>Anh thương và yêu em rất nhiều!</strong>
+    </p>
+
+    <div class="closing-signature">
+      <span>3TN ♥ ChinMeow</span>
+      <span class="closing-stars">✦ Mãi Yêu Em ✦</span>
+    </div>
+
+    <div class="closing-sub">
+      <p>Món quà kỷ niệm 1 năm anh dành riêng tặng em.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== UPLOAD MODAL ==================== -->
+  <dialog id="upload-modal" class="modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-icon">☁️</span>
+          <h3>Thêm Kỷ Niệm Của Tụi Mình</h3>
+        </div>
+        <button type="button" id="btn-close-modal" class="btn-close" aria-label="Đóng hộp thoại">✕</button>
+      </div>
+
+      <form id="memory-form" class="modal-form">
+        <!-- Chọn ảnh -->
+        <div class="form-group">
+          <label for="photo-input">Chọn bức ảnh của hai đứa</label>
+          <div class="file-drop-area">
+            <input type="file" id="photo-input" accept="image/*" required />
+            <div class="file-drop-message">
+              <span class="upload-icon">📷</span>
+              <span id="file-label">Nhấp hoặc kéo thả ảnh vào đây nha</span>
+            </div>
+          </div>
+          <p id="exif-preview" class="exif-badge">✨ Chọn ảnh để tự động nhận diện ngày giờ chụp từ EXIF...</p>
+        </div>
+
+        <!-- Preview Thumbnail -->
+        <div id="image-preview-container" class="preview-container" hidden>
+          <img id="image-preview" src="" alt="Xem trước ảnh" />
+        </div>
+
+        <!-- Phân loại sự kiện (Event Tag) -->
+        <div class="form-group">
+          <label for="event-input">Cột mốc / Dịp kỷ niệm</label>
+          <input type="text" id="event-input" placeholder="Chọn một trong 11 cột mốc hoặc gõ dịp kỷ niệm..." list="event-suggestions" required />
+          <datalist id="event-suggestions">
+            <option value="FirstDate ( October )"></option>
+            <option value="My Birthday"></option>
+            <option value="Christmas ( December)"></option>
+            <option value="SpringDate"></option>
+            <option value="Cosplay together"></option>
+            <option value="Vung Tau Vacation (Summer)"></option>
+            <option value="Vung Tau Second Vacation"></option>
+            <option value="Phan Thiet Vacation"></option>
+            <option value="Our 1st Anniversary (22/10)"></option>
+            <option value="Her Violet Evergarden cosplay"></option>
+            <option value="Now and future"></option>
+          </datalist>
+        </div>
+
+        <!-- Ngày giờ chụp -->
+        <div class="form-group">
+          <label for="date-input">Thời gian hai đứa mình chụp</label>
+          <input type="datetime-local" id="date-input" required />
+        </div>
+
+        <!-- Tiêu đề kỷ niệm -->
+        <div class="form-group">
+          <label for="title-input">Tựa đề khoảnh khắc</label>
+          <input type="text" id="title-input" placeholder="Đặt tên cho khoảnh khắc này..." required />
+        </div>
+
+        <!-- Lời kể câu chuyện -->
+        <div class="form-group">
+          <label for="story-input">Cảm xúc / Lời nhắn nhủ gửi em</label>
+          <textarea id="story-input" rows="3" placeholder="Ghi lại cảm xúc, kỷ niệm của hai đứa mình lúc đó..."></textarea>
+        </div>
+
+        <!-- Nút bấm submit -->
+        <div class="modal-actions">
+          <button type="button" id="btn-cancel-modal" class="btn-secondary">Hủy</button>
+          <button type="submit" id="btn-submit-memory" class="btn-primary">
+            <span class="star-icon">✦</span> Lưu vào kỷ niệm
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Script Chính -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
