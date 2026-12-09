@@ -298,6 +298,28 @@ function renderMilestoneNav(memories) {
   });
 }
 
+/* Tạo ảnh placeholder pastel khi chưa có file ảnh thật trong thư mục images/ */
+function createFallbackImage(item) {
+  const icon = item?.icon || "☁️";
+  const title = (item?.title || "Kỷ niệm").replace(/[<>&"']/g, "");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+    <defs>
+      <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#e3eff9"/>
+        <stop offset="50%" stop-color="#f2f7fc"/>
+        <stop offset="100%" stop-color="#fddde7"/>
+      </linearGradient>
+    </defs>
+    <rect width="800" height="500" fill="url(#bg)"/>
+    <circle cx="150" cy="110" r="70" fill="#ffffff" fill-opacity="0.55"/>
+    <circle cx="650" cy="390" r="95" fill="#ffffff" fill-opacity="0.5"/>
+    <text x="400" y="220" font-size="72" text-anchor="middle" dominant-baseline="middle">${icon}</text>
+    <text x="400" y="305" font-family="Georgia, serif" font-size="28" font-weight="600" fill="#3b87be" text-anchor="middle">${title}</text>
+    <text x="400" y="345" font-family="sans-serif" font-size="16" fill="#5e728b" text-anchor="middle">3TN ♥ ChinMeow</text>
+  </svg>`;
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
+
 /* 7.1. Render Dòng Thời Gian (Timeline Progression - Horizontal Sliding Window) */
 function renderTimeline(memories) {
   const container = document.getElementById("timeline-events");
@@ -337,6 +359,13 @@ function renderTimeline(memories) {
       </div>
     `;
 
+    const img = card.querySelector(".timeline-card-media img");
+    if (img) {
+      img.addEventListener("error", () => {
+        img.src = createFallbackImage(item);
+      }, { once: true });
+    }
+
     container.appendChild(card);
     revealObserver.observe(card);
     setTimeout(() => card.classList.add("visible"), 40 * index);
@@ -360,6 +389,12 @@ function renderHeroSlideshow(memories) {
     const slide = document.createElement("div");
     slide.className = `slide-item ${idx === 0 ? "active" : ""}`;
     slide.innerHTML = `<img src="${item.imageData}" alt="${item.title}" />`;
+    const img = slide.querySelector("img");
+    if (img) {
+      img.addEventListener("error", () => {
+        img.src = createFallbackImage(item);
+      }, { once: true });
+    }
     slideTrack.appendChild(slide);
   });
 
@@ -566,7 +601,27 @@ function setupHorizontalTimeline() {
     updateProgress();
   });
 
-  // 3. Nút bấm mũi tên điều hướng (Previous / Next)
+  // 3. Hỗ trợ vuốt bằng ngón tay trên điện thoại (Touch swipe)
+  let touchStartX = 0;
+  let touchScrollStart = 0;
+
+  wrapper.addEventListener("touchstart", (e) => {
+    touchStartX = e.touches[0].clientX;
+    touchScrollStart = wrapper.scrollLeft;
+    wrapper.classList.add("active-drag");
+  }, { passive: true });
+
+  wrapper.addEventListener("touchmove", (e) => {
+    const dx = touchStartX - e.touches[0].clientX;
+    wrapper.scrollLeft = touchScrollStart + dx;
+    updateProgress();
+  }, { passive: true });
+
+  wrapper.addEventListener("touchend", () => {
+    wrapper.classList.remove("active-drag");
+  }, { passive: true });
+
+  // 4. Nút bấm mũi tên điều hướng (Previous / Next)
   if (prevBtn) {
     prevBtn.addEventListener("click", () => {
       wrapper.scrollBy({ left: -360, behavior: "smooth" });
@@ -579,7 +634,7 @@ function setupHorizontalTimeline() {
     });
   }
 
-  // 4. Cập nhật thanh tiến trình cuộn ngang
+  // 5. Cập nhật thanh tiến trình cuộn ngang
   function updateProgress() {
     if (!progressFill) return;
     const maxScroll = wrapper.scrollWidth - wrapper.clientWidth;

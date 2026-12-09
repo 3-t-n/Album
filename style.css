@@ -654,6 +654,12 @@ body {
   font-size: 0.95rem;
 }
 
+.milestone-pill .pill-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
+}
+
 .timeline-milestone-badge {
   display: inline-flex;
   align-items: center;
@@ -954,6 +960,10 @@ body {
   font-size: 0.86rem;
   color: var(--text-muted);
   line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 /* Horizontal Progress Bar */
@@ -1256,6 +1266,7 @@ body {
   .brand {
     gap: 0.4rem;
     min-width: 0;
+    overflow: hidden;
   }
 
   .brand-mascot {
@@ -1265,6 +1276,8 @@ body {
   .brand-title {
     font-size: 1.15rem;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .nav-links {
@@ -1284,7 +1297,13 @@ body {
 
   .hero-stage {
     min-height: calc(100svh - 56px);
+    min-height: calc(100vh - 56px); /* fallback */
     padding: 2.5rem 1rem 2.5rem;
+  }
+
+  .hero-content {
+    max-width: 100%;
+    padding: 0 0.25rem;
   }
 
   .hero-eyebrow {
@@ -1297,12 +1316,15 @@ body {
   .hero-title {
     font-size: clamp(1.85rem, 7.5vw, 2.5rem);
     margin-bottom: 0.75rem;
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
 
   .hero-subtitle {
     font-size: 1.05rem;
     line-height: 1.5;
     margin-bottom: 1.5rem;
+    padding: 0 0.5rem;
   }
 
   .days-counter-card {
@@ -1313,9 +1335,15 @@ body {
     border-radius: var(--radius-md);
   }
 
+  .counter-header {
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
   .counter-label {
     font-size: 0.7rem;
     letter-spacing: 1.2px;
+    text-align: center;
   }
 
   .counter-grid {
@@ -1403,8 +1431,18 @@ body {
 
   .milestone-pill {
     padding: 0.45rem 0.9rem;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     scroll-snap-align: start;
+  }
+
+  .milestone-pill .pill-text {
+    max-width: 140px;
+  }
+
+  .milestone-pill .pill-num {
+    width: 20px;
+    height: 20px;
+    font-size: 0.68rem;
   }
 
   /* Mobile Horizontal Sliding Timeline */
@@ -1432,6 +1470,11 @@ body {
     margin: 0 -0.25rem;
     border-radius: var(--radius-md);
     scroll-snap-type: x mandatory;
+    scrollbar-width: none; /* hide scrollbar on mobile, use swipe */
+  }
+
+  .timeline-wrapper::-webkit-scrollbar {
+    display: none;
   }
 
   .timeline-events {
@@ -1484,6 +1527,16 @@ body {
   .timeline-card-story {
     font-size: 0.84rem;
     line-height: 1.55;
+    -webkit-line-clamp: 5;
+  }
+
+  .timeline-event-tag {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.65rem;
+    max-width: calc(100% - 1.5rem);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .slider-arrow {
@@ -1514,6 +1567,7 @@ body {
     font-size: 0.88rem;
     line-height: 1.65;
     margin-bottom: 1.8rem;
+    padding: 0 0.5rem;
   }
 
   .closing-signature {
@@ -1530,6 +1584,7 @@ body {
   .modal-box {
     padding: 1.25rem 1.15rem;
     max-height: 88dvh;
+    max-height: 88vh; /* fallback */
     border-radius: var(--radius-md);
   }
 
@@ -1540,6 +1595,11 @@ body {
 
   .modal-header h3 {
     font-size: 1.22rem;
+  }
+
+  .modal-title-group {
+    min-width: 0;
+    overflow: hidden;
   }
 
   .btn-close {
@@ -1572,6 +1632,45 @@ body {
   }
 }
 
+/* Small phones (iPhone SE, Galaxy S series, etc.) */
+@media (max-width: 480px) {
+  .hero-eyebrow {
+    font-size: 0.68rem;
+    gap: 0.35rem;
+    padding: 0.25rem 0.75rem;
+  }
+
+  .hero-title {
+    font-size: clamp(1.65rem, 7vw, 2.2rem);
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .days-counter-card {
+    padding: 1rem 0.8rem;
+  }
+
+  .timeline-card {
+    width: 85vw !important;
+    min-width: 85vw !important;
+    max-width: 85vw !important;
+  }
+
+  .timeline-card-media {
+    height: 170px;
+  }
+
+  .chapter-title {
+    font-size: clamp(1.4rem, 5.5vw, 1.8rem);
+  }
+
+  .closing-title {
+    font-size: clamp(1.45rem, 6vw, 1.9rem);
+  }
+}
+
 @media (max-width: 380px) {
   .brand-title {
     font-size: 1.05rem;
@@ -1588,5 +1687,52 @@ body {
 
   .counter-sep {
     font-size: 1rem;
+  }
+
+  .milestone-pill .pill-text {
+    max-width: 110px;
+  }
+
+  .timeline-card {
+    width: 88vw !important;
+    min-width: 88vw !important;
+    max-width: 88vw !important;
+  }
+
+  .timeline-card-body {
+    padding: 0.85rem 0.95rem 1rem;
+  }
+}
+
+/* Short viewport (landscape phone or small-height device) */
+@media (max-height: 700px) and (max-width: 768px) {
+  .hero-stage {
+    min-height: auto;
+    padding: 1.5rem 1rem 2rem;
+  }
+
+  .hero-eyebrow {
+    margin-bottom: 0.6rem;
+  }
+
+  .hero-title {
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-subtitle {
+    margin-bottom: 1rem;
+  }
+
+  .days-counter-card {
+    margin-bottom: 1rem;
+    padding: 0.9rem 0.8rem;
+  }
+
+  .counter-value {
+    font-size: clamp(1.4rem, 5vw, 1.8rem);
+  }
+
+  .hero-slide-info {
+    margin-bottom: 1rem;
   }
 }
